@@ -16,12 +16,19 @@ This application is a tool for anonymizing calendar data in iCalendar format.
 
 ## Running the Server
 
-- To start the production server: `rye run server`
-- To start the development server: `rye run dev`
+- To start the production server: `uv run fastapi run src/anonymize_calendar`
+- To start the development server: `uv run fastapi dev src/anonymize_calendar`
 
 ## Dependencies
 
-This project uses [rye](https://rye.astral.sh/) for dependency management. Required dependencies are listed in the `pyproject.toml` file and locked in the `requirements.lock` file.
+This project uses [uv](https://docs.astral.sh/uv/) for dependency management and execution. Project dependencies are defined in `pyproject.toml` and can be locked into `uv.lock`.
+
+Common commands:
+
+- Install uv: `curl -LsSf https://astral.sh/uv/install.sh | sh` (or `brew install uv` on macOS)
+- Create venv and install deps: `uv sync`
+- Lock dependencies: `uv lock`
+- Run commands with the environment: `uv run <command>`
 
 ## License
 
