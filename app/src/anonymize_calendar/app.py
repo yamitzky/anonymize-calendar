@@ -118,6 +118,17 @@ async def calendar(calendar_id: str, calendar_hash: str):
             continue
         if "作業" in summary:
             continue
+        if "不在" in summary:
+            continue
+        if "調整可" in summary:
+            continue
+        if attendees := event.get("attendees"):
+            if self_attendees := [
+                attendee for attendee in attendees if attendee.get("self") == True
+            ]:
+                attendee = self_attendees[0]
+                if attendee.get("responseStatus") == "declined":
+                    continue
         if "面談" in summary or "面接" in summary:
             summary = "会議"
         elif "移動" in summary or "出社" in summary:
